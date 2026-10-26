@@ -1,0 +1,37 @@
+:root {
+  /* surfaces */
+  --bg: #030305;
+  --card: #0a0b10;
+  --card-2: #10121a;
+
+  /* text */
+  --ink: #f4f7fb;
+  --ink-dim: rgba(244, 247, 251, 0.58);
+  --ink-faint: rgba(244, 247, 251, 0.32);
+
+  /* accents */
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --on-accent: #02121a;
+
+  /* lines */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --glass: rgba(6, 7, 11, 0.6);
+
+  /* type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --step-hero: clamp(3rem, 13vw, 7.4rem);
+  --step-h2: clamp(2rem, 5.6vw, 4.4rem);
+  --step-h3: clamp(1.3rem, 2.6vw, 2.1rem);
+  --step-body: clamp(0.92rem, 1.05vw, 1.02rem);
+  --step-mono: clamp(0.66rem, 0.82vw, 0.78rem);
+
+  /* layout + motion */
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+*.log
+.DS_Store
+
+# Playwright test artifacts
+.playwright-mcp
+
+.vercel
+.env*

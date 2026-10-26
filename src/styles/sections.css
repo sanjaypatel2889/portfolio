@@ -1,0 +1,580 @@
+/* custom cursor replaces the native one on fine pointers, except where typing */
+.has-cursor body,
+.has-cursor a,
+.has-cursor button {
+  cursor: none;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(8rem, 30vw, 26rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(34, 211, 238, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-inner {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  visibility: hidden; /* revealed by GSAP once fonts + preloader are done */
+}
+
+.hero-kicker {
+  margin-bottom: 1.6rem;
+}
+
+.hero-name {
+  font-size: var(--step-hero);
+}
+
+.hero-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.hero-strap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.4rem 2rem;
+  margin-top: 2.2rem;
+}
+
+.hero-role {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--violet);
+  font-size: var(--step-mono);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--violet);
+}
+
+.hero-tagline {
+  max-width: 42ch;
+  color: var(--ink-dim);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2.4rem;
+}
+
+.hero-meta {
+  margin-top: 1.6rem;
+}
+
+.hero-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-dim);
+}
+
+.hero-avail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+  }
+}
+
+.hero-portrait {
+  width: min(360px, 30vw);
+  border: 1px solid var(--line-strong);
+  padding: 0.6rem;
+  background: var(--glass);
+}
+
+.hero-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s var(--ease-out);
+}
+
+.hero-portrait:hover img {
+  filter: grayscale(0);
+}
+
+.hero-portrait figcaption {
+  padding-top: 0.6rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- statement ---------- */
+.statement {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.statement-pin {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 6vh, 3.5rem);
+}
+
+.statement-text {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- work: stacking cards ---------- */
+.modules {
+  display: flex;
+  flex-direction: column;
+}
+
+.module {
+  position: sticky;
+  top: 9vh;
+  margin-bottom: 7vh;
+}
+
+.module-card {
+  position: relative;
+  min-height: 74vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: clamp(1.5rem, 4vw, 3.4rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 100% 100%, var(--violet-soft), transparent 45%),
+    radial-gradient(circle at 0% 0%, var(--cyan-soft), transparent 40%),
+    var(--card);
+  overflow: hidden;
+  will-change: transform, filter;
+}
+
+.module-index {
+  position: absolute;
+  top: 0.4rem;
+  right: 1.6rem;
+  font-size: clamp(5rem, 15vw, 11rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.module-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.module-tags,
+.module-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.module-name {
+  font-size: clamp(2.2rem, 7vw, 5.6rem);
+}
+
+.module-problem {
+  max-width: 56ch;
+  color: var(--ink-dim);
+}
+
+.module-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  list-style: none;
+}
+
+.module-metrics li {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  background: var(--cyan-soft);
+  font-size: 0.82rem;
+}
+
+.module-stack {
+  margin-top: auto;
+  color: var(--ink-faint);
+}
+
+/* ---------- archive ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.filter:hover {
+  border-color: var(--cyan);
+}
+
+.filter.is-active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--on-accent);
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.6rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(3, 3, 5, 0.7);
+  transition: background 0.3s;
+}
+
+.archive-card:hover {
+  background: var(--card-2);
+}
+
+.archive-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.archive-card p {
+  flex: 1;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+}
+
+.archive-foot {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-faint);
+}
+
+.archive-card:hover .archive-foot {
+  color: var(--cyan);
+}
+
+.archive-all {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--ink-dim);
+}
+
+.archive-all:hover {
+  color: var(--cyan);
+}
+
+/* ---------- experience ---------- */
+.timeline {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  padding-left: 3rem;
+}
+
+.timeline-spine {
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0;
+  left: 0.45rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet));
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-node {
+  position: absolute;
+  top: 0.45rem;
+  left: -3rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.timeline-head h3 {
+  font-size: var(--step-h3);
+}
+
+.timeline-org {
+  color: var(--ink-dim);
+}
+
+.timeline-date {
+  margin-left: auto;
+  color: var(--ink-faint);
+}
+
+.timeline-points {
+  max-width: 70ch;
+  padding-left: 1.1rem;
+  color: var(--ink-dim);
+}
+
+.timeline-points li::marker {
+  color: var(--violet);
+}
+
+.timeline-stack {
+  margin-top: 0.9rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- skills ---------- */
+.skill-rows {
+  border-top: 1px solid var(--line);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-label {
+  color: var(--ink-faint);
+}
+
+.skill-items {
+  font-size: clamp(1.05rem, 2.3vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.skill-sep {
+  color: var(--violet);
+}
+
+.skills-marquee {
+  margin-top: 4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4.4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.skills-marquee .marquee-item {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink-faint);
+}
+
+.skills-marquee .marquee-sep {
+  -webkit-text-stroke: 0;
+}
+
+/* ---------- contact ---------- */
+.contact {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.6rem;
+}
+
+.contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: clamp(3rem, 12vw, 10rem);
+  transition: color 0.3s;
+}
+
+.contact-cta:hover {
+  color: var(--cyan);
+}
+
+.contact-arrow {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.contact-cta:hover .contact-arrow {
+  transform: translateX(0.3em);
+}
+
+.contact-note {
+  max-width: 48ch;
+  color: var(--ink-dim);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 1.6rem;
+  font-size: var(--step-mono);
+  letter-spacing: 0.18em;
+}
+
+.footer-links a:hover {
+  color: var(--cyan);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-faint);
+}
+
+.footer-meta button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.footer-meta button:hover {
+  color: var(--cyan);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-portrait {
+    width: min(280px, 70vw);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .module {
+    position: static;
+  }
+
+  .module-card {
+    min-height: auto;
+  }
+
+  .skill-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-line-outline {
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .timeline {
+    padding-left: 2rem;
+  }
+
+  .timeline-node {
+    left: -2rem;
+  }
+
+  .timeline-date {
+    margin-left: 0;
+    width: 100%;
+  }
+}
