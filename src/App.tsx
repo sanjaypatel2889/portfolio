@@ -1,71 +1,63 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLenis } from './hooks/useLenis';
-import { usePerfTier } from './hooks/usePerfTier';
+import { useCallback, useLayoutEffect, useMemo } from 'react';
+import { useLenis, scrollToY, stopScroll } from './hooks/useLenis';
+import { createEngine, destroyEngine, getEngine } from './swarm/engine';
+import { swarmStore } from './swarm/store';
 import { Preloader } from './components/Preloader';
-import { Cursor } from './components/Cursor';
 import { Nav } from './components/Nav';
-import { CommandPalette } from './components/CommandPalette';
+import { ControlPill } from './components/ControlPill';
+import { SectionIndex } from './components/SectionIndex';
 import { Hero } from './sections/Hero';
-import { Statement } from './sections/Statement';
 import { Work } from './sections/Work';
 import { Archive } from './sections/Archive';
-import { Experience } from './sections/Experience';
-import { Skills } from './sections/Skills';
-import { Contact } from './sections/Contact';
-
-gsap.registerPlugin(ScrollTrigger);
-
-// three.js is the heaviest chunk: load it in parallel so text never waits on WebGL
-const Scene = lazy(() => import('./three/Scene').then((m) => ({ default: m.Scene })));
+import { Record } from './sections/Record';
+import { About } from './sections/About';
+import { Contact, Footer } from './sections/Contact';
 
 export default function App() {
-  const perf = usePerfTier();
-  const [ready, setReady] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  useLenis(!reduced);
 
-  useLenis(!perf.reduced);
+  // hide every layer before the first paint, so the page never flashes fully built
+  useLayoutEffect(() => {
+    const root = document.getElementById('root')!;
+    const engine = createEngine({
+      root,
+      agentCount: window.innerWidth < 760 ? 6 : 12,
+      scrollTo: scrollToY,
+      stopScroll,
+    });
+    engine.prepare();
+    if (reduced) {
+      engine.skip();
+      swarmStore.set({ phase: 'off' });
+    }
+    return () => destroyEngine();
+  }, [reduced]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPaletteOpen((o) => !o);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  // layout settles once fonts load and the preloader leaves; re-measure scroll triggers then
-  useEffect(() => {
-    if (ready) ScrollTrigger.refresh();
-  }, [ready]);
-
-  const onPreloaded = useCallback(() => {
-    document.fonts.ready.then(() => setReady(true));
-  }, []);
+  const onBooted = useCallback(
+    (spawn: { x: number; y: number }[]) => {
+      if (!reduced) getEngine()?.start(spawn);
+    },
+    [reduced],
+  );
 
   return (
     <>
-      <Preloader reduced={perf.reduced} onDone={onPreloaded} />
-      <Suspense fallback={null}>
-        <Scene perf={perf} />
-      </Suspense>
-      <Cursor />
-      <Nav onPalette={() => setPaletteOpen(true)} />
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <div className="sw-grid" aria-hidden="true" />
+      <div className="edge-line" aria-hidden="true" />
+      <Preloader reduced={reduced} onDone={onBooted} />
+      <SectionIndex />
+      <Nav />
       <main className="site">
-        <Hero ready={ready} />
-        <Statement />
+        <Hero />
         <Work />
         <Archive />
-        <Experience />
-        <Skills />
+        <Record />
+        <About />
         <Contact />
       </main>
-      <div className="grain" aria-hidden="true" />
+      <Footer />
+      <ControlPill />
     </>
   );
 }

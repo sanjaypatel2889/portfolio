@@ -1,0 +1,271 @@
+/* ─────────────────────────────────────────────────────────
+   Agent swarm overlay: wireframes, selection boxes, cursors
+   ───────────────────────────────────────────────────────── */
+
+.sw-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 95;
+}
+.sw-wires,
+.sw-sels,
+.sw-agents {
+  position: absolute;
+  inset: 0;
+}
+
+/* blueprint wireframe of a layer that has not been built yet */
+.sw-wire {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px dashed rgba(96, 165, 250, 0.34);
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.025);
+  transition:
+    border-color 0.3s,
+    opacity 0.3s;
+}
+.sw-wire[data-k='type'] {
+  border-color: rgba(96, 165, 250, 0.24);
+  background: rgba(59, 130, 246, 0.045);
+}
+.sw-wire[data-tag]::before {
+  content: attr(data-tag);
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  font: 600 8.5px/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  color: rgba(147, 197, 253, 0.6);
+}
+.sw-wire[data-k='media']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(96, 165, 250, 0.22) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to top left, transparent calc(50% - 0.5px), rgba(96, 165, 250, 0.22) 50%, transparent calc(50% + 0.5px));
+}
+.sw-wire.is-claimed {
+  border-style: solid;
+  border-color: rgba(147, 197, 253, 0.7);
+}
+
+/* selection box an agent drags out while building */
+.sw-sel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid var(--blue);
+  background: rgba(59, 130, 246, 0.07);
+  transition: opacity 0.45s ease;
+}
+.sw-sel > i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid var(--blue);
+  border-radius: 1px;
+}
+.sw-sel > .h1 {
+  left: -4px;
+  top: -4px;
+}
+.sw-sel > .h2 {
+  right: -4px;
+  top: -4px;
+}
+.sw-sel > .h3 {
+  left: -4px;
+  bottom: -4px;
+}
+.sw-sel > .h4 {
+  right: -4px;
+  bottom: -4px;
+}
+.sw-sel-top,
+.sw-sel-dim {
+  position: absolute;
+  left: -1px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font: 700 9.5px/1 var(--f-mono);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sw-sel-top {
+  bottom: calc(100% + 5px);
+  background: var(--c);
+  color: #0b0b0c;
+}
+.sw-sel-dim {
+  top: calc(100% + 6px);
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+.sw-sel.is-done {
+  opacity: 0;
+}
+.sw-sel--ok {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.06);
+}
+.sw-sel--ok > i {
+  border-color: #22c55e;
+}
+.sw-sel--ok .sw-sel-dim {
+  background: #22c55e;
+  color: #04140a;
+}
+.sw-scan {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c) 18%, #fff 50%, var(--c) 82%, transparent);
+  box-shadow: 0 0 18px 2px var(--c);
+}
+
+/* agent cursors */
+.sw-agents {
+  transition: opacity 0.4s ease;
+}
+.sw-agents.is-hidden {
+  opacity: 0;
+}
+.sw-agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.sw-ico {
+  position: absolute;
+  display: none;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.sw-agent[data-i='arrow'] .sw-ico--arrow,
+.sw-agent[data-i='cross'] .sw-ico--cross,
+.sw-agent[data-i='beam'] .sw-ico--beam {
+  display: block;
+}
+.sw-ico--arrow {
+  left: -1px;
+  top: -1px;
+  width: 17px;
+  height: 21px;
+}
+.sw-ico--cross {
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+}
+.sw-ico--beam {
+  left: -5px;
+  top: -11px;
+  width: 10px;
+  height: 22px;
+}
+.sw-tag {
+  position: absolute;
+  left: 13px;
+  top: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px 3px 5px;
+  border-radius: 5px;
+  background: var(--c);
+  color: #0b0b0c;
+  font: 700 10px/1 var(--f-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.6);
+}
+.sw-tag svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* typing: untyped characters keep their space but are invisible */
+/* untyped text: invisible but still laid out and still read by screen readers */
+.sw-ghost {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+  text-decoration-color: transparent;
+}
+.sw-ghost::selection {
+  background: transparent;
+}
+.sw-caret {
+  position: relative;
+}
+.sw-caret > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  animation: sw-blink 0.8s steps(1) infinite;
+}
+@keyframes sw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* frames: their own paint (background, border, shadow) appears only once built */
+[data-l='frame'][data-ls='pending'],
+[data-l='frame'][data-ls='active'] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-l='type'][data-ls='pending'],
+[data-l='type'][data-ls='active'] {
+  background-color: transparent !important;
+}
+[data-l='type'][data-ls='pending']::before,
+[data-l='type'][data-ls='pending']::after {
+  opacity: 0;
+}
+
+/* a short outline flash in the agent's colour when a layer is finished */
+.sw-flash {
+  animation: sw-flash 0.9s ease-out;
+}
+@keyframes sw-flash {
+  0% {
+    outline: 1.5px solid var(--sw-c);
+    outline-offset: 0;
+  }
+  100% {
+    outline: 1.5px solid transparent;
+    outline-offset: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sw-tag {
+    font-size: 9px;
+    padding: 2px 6px 2px 4px;
+  }
+}

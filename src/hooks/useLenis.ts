@@ -1,60 +1,43 @@
 import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { scrollState, setLenis } from '../lib/scrollState';
 
-/**
- * Smooth scrolling + the scroll/mouse bridge to the 3D scene.
- * With reduced motion, Lenis is skipped and native scroll feeds scrollState.
- */
+let lenis: Lenis | null = null;
+
+/** Smooth scrolling. Skipped entirely with reduced motion (native scroll is used instead). */
 export function useLenis(enabled: boolean) {
   useEffect(() => {
-    const onMouse = (e: MouseEvent) => {
-      scrollState.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      scrollState.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    if (!enabled) return;
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    if (import.meta.env.DEV) (window as unknown as { __lenis: Lenis }).__lenis = lenis;
+    let id = 0;
+    const raf = (t: number) => {
+      lenis?.raf(t);
+      id = requestAnimationFrame(raf);
     };
-    window.addEventListener('mousemove', onMouse, { passive: true });
-
-    if (!enabled) {
-      const onScroll = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        scrollState.progress = max > 0 ? window.scrollY / max : 0;
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      return () => {
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('mousemove', onMouse);
-      };
-    }
-
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-    setLenis(lenis);
-
-    lenis.on('scroll', (e: Lenis) => {
-      scrollState.progress = e.progress;
-      // ease toward the clamped velocity so the 3D scene glides instead of jittering
-      const target = Math.max(-1.5, Math.min(1.5, e.velocity / 60));
-      scrollState.velocity += (target - scrollState.velocity) * 0.12;
-      ScrollTrigger.update();
-    });
-
-    // one clock for Lenis and GSAP keeps scroll-linked animations in sync
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
-    const decay = window.setInterval(() => {
-      scrollState.velocity *= 0.9;
-    }, 90);
-
+    id = requestAnimationFrame(raf);
     return () => {
-      window.clearInterval(decay);
-      gsap.ticker.remove(raf);
-      lenis.destroy();
-      setLenis(null);
-      window.removeEventListener('mousemove', onMouse);
+      cancelAnimationFrame(id);
+      lenis?.destroy();
+      lenis = null;
     };
   }, [enabled]);
+}
+
+export function scrollToY(y: number, immediate = false) {
+  if (lenis) lenis.scrollTo(y, { immediate, duration: 1.3 });
+  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
+}
+
+/** Stop a programmatic smooth scroll mid-flight and hand control back to native/user scrolling. */
+export function stopScroll() {
+  if (!lenis) return;
+  lenis.stop(); // stop() + start() = reset the animation without leaving Lenis stopped
+  lenis.start();
+}
+
+export function scrollToHash(hash: string) {
+  const el = document.querySelector<HTMLElement>(hash);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: -20, duration: 1.3 });
+  else el.scrollIntoView({ behavior: 'smooth' });
 }

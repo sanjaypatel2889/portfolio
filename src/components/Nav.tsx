@@ -1,60 +1,69 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useState } from 'react';
 import { profile } from '../data/content';
-import { scrollToTarget } from '../lib/scrollState';
+import { scrollToHash } from '../hooks/useLenis';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const LINKS = [
-  { label: 'WORK', target: '#work' },
-  { label: 'ARCHIVE', target: '#archive' },
-  { label: 'EXPERIENCE', target: '#experience' },
-  { label: 'CONTACT', target: '#contact' },
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export function Nav({ onPalette }: { onPalette: () => void }) {
-  const progress = useRef<HTMLDivElement>(null);
+/** Section ids in page order, used by the nav and the section index. */
+export const SECTIONS = ['home', 'work', 'record', 'about', 'contact'];
 
-  // top progress bar scrubbed to overall page scroll
+export function useActiveSection() {
+  const [active, setActive] = useState('home');
   useEffect(() => {
-    const tween = gsap.to(progress.current, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
-    });
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
+    const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
+  return active;
+}
+
+export function Nav() {
+  const active = useActiveSection();
+  const current = active === 'record' ? 'work' : active;
 
   return (
-    <header className="nav">
-      <div className="nav-progress" ref={progress} />
-      <button className="nav-logo" onClick={() => scrollToTarget('#top')} aria-label="Back to top">
-        <span className="nav-logo-mark" aria-hidden="true">⬡</span>
-        {profile.initials}
-        <span className="blink">_</span>
-      </button>
-      <nav className="nav-links" aria-label="Sections">
-        {LINKS.map((l) => (
-          <button key={l.target} onClick={() => scrollToTarget(l.target)}>
-            {l.label}
-          </button>
+    <header className="nav" data-l="frame" data-name="Nav">
+      <a
+        className="nav-logo"
+        href="#home"
+        data-l="pop"
+        data-name="Logo"
+        aria-label={`${profile.firstName} ${profile.lastName} — home`}
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToHash('#home');
+        }}
+      >
+        {profile.initial}
+      </a>
+      <nav aria-label="Primary">
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={current === item.id ? 'is-active' : undefined}
+            data-l="type"
+            data-name="Link"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHash(`#${item.id}`);
+            }}
+          >
+            {item.label}
+          </a>
         ))}
       </nav>
-      <div className="nav-right">
-        {profile.resume && (
-          <a className="nav-resume" href={profile.resume} target="_blank" rel="noreferrer">
-            RESUME ↗
-          </a>
-        )}
-        <button className="nav-cmd" onClick={onPalette} title="Command menu (Ctrl+K)" aria-label="Open command menu">
-        <span className="nav-cmd-key">⌘K</span>
-          <span className="nav-cmd-menu">MENU</span>
-        </button>
-      </div>
     </header>
   );
 }

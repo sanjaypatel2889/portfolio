@@ -3,223 +3,251 @@
  * Every section reads from this file — edit it to update the site.
  */
 
+/** Public-folder URL that works at the site root and when the build is served from a sub-path. */
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
+
 export const profile = {
   firstName: 'SRIRAM',
   lastName: 'SANJAY',
-  initials: 'SS',
+  initial: 'S',
   role: 'AI / ML & GENAI ENGINEER',
-  city: 'HYDERABAD, IN',
-  timeZone: 'Asia/Kolkata',
-  timeZoneLabel: 'IST',
+  roleLines: ['AI / ML &', 'GENAI ENGINEER'],
+  city: 'Hyderabad, India',
   tagline:
-    'I build production-ready Machine Learning and Generative AI systems — RAG, agents and computer vision — from data to deployment.',
-  availability: 'OPEN TO AI / ML & GENAI OPPORTUNITIES',
-  portrait: '/me.jpg',
+    'I build production-ready Machine Learning and Generative AI systems — RAG, agents and computer vision — from data to deployment. AI/ML Engineer at TilesView.ai.',
+  availability: 'Open to AI / ML & GenAI roles',
+  portrait: asset('me-portrait.webp'), // colour cutout of me.jpg, upscaled + sharpened
+  portraitFallback: asset('me.jpg'),
   email: '21.693sanjay@gmail.com',
-  resume: '/Sriram_Sanjay_Resume.pdf', // file lives in /public; replace it there to update
-  bookingLink: '', // optional Cal.com / Google Calendar link for the "LET'S BUILD" button
-  contactNote: 'Open to AI / ML and Generative AI roles, ambitious products, and interesting problems.',
+  // file lives in /public; replace it there to update (VITE_RESUME_URL overrides it for preview builds)
+  resume: (import.meta.env.VITE_RESUME_URL as string | undefined) ?? asset('Sriram_Sanjay_Resume.pdf'),
+  contactNote: 'Open to AI/ML engineering roles, GenAI and agentic products, and LLM evaluation work.',
+  year: 2026,
 };
 
 export const socials = [
-  { label: 'GITHUB', href: 'https://github.com/sanjaypatel2889' },
-  { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/sanjaypatel2889' },
+  { label: 'GitHub', handle: 'sanjaypatel2889', href: 'https://github.com/sanjaypatel2889' },
+  { label: 'LinkedIn', handle: 'in/sanjaypatel2889', href: 'https://www.linkedin.com/in/sanjaypatel2889' },
 ];
 
-export const statement =
-  'Machine Learning and Generative AI, end to end: data preparation, RAG and agentic pipelines, ' +
-  'APIs, containers and cloud. Built to be reliable, scalable, and cost-efficient in production.';
-
-export const stats = [
-  { value: 19, suffix: '', label: 'public repositories' },
-  { value: 10, suffix: '+', label: 'AI / ML projects built' },
-  { value: 7, suffix: '', label: 'agents in one multi-agent system' },
-  { value: 3, suffix: '', label: 'clouds · AWS, Azure, GCP' },
+/** Small stats on the right edge of the hero. */
+export const heroStats = [
+  { value: '19', label: 'Public\nrepos' },
+  { value: '07', label: 'Agents in\none system' },
+  { value: "'25", label: 'B.Tech\nAI & ML' },
 ];
+
+/** Numbers beside "WORK THAT SHIPS." */
+export const workStats = [
+  { value: '05', label: 'Flagship\nprojects' },
+  { value: '10+', label: 'AI / ML\nbuilds' },
+  { value: '92.7%', label: 'Best IoU\nscore' },
+];
+
+export const workIntro =
+  'Production-minded AI: retrieval pipelines, multi-agent systems and vision models that run behind real APIs, in containers, on real clouds — not just in notebooks.';
 
 export interface Project {
   id: string;
   name: string;
   tag: string;
-  award?: string;
-  problem: string;
-  metrics: string[];
+  meta: string;
+  summary: string;
+  points: string[];
   stack: string[];
   github?: string;
   live?: string;
 }
 
-/** Flagship work — shown as large stacking cards. */
+/** Flagship work — shown as the numbered project cards. */
 export const projects: Project[] = [
   {
     id: 'kisanai',
     name: 'KisanAI',
-    tag: 'Full-Stack GenAI',
-    problem:
-      'An AI farmer advisory platform with 6 intelligent modules: crop disease detection, market pricing, soil analysis, pest warning, weather forecasting and government scheme matching. Disease diagnosis combines fuzzy crop matching, multi-factor symptom scoring and Gemini 2.5 Flash vision.',
-    metrics: ['6 AI modules', 'up to 99% diagnosis confidence', '34 pests tracked', '8 soil types · ICAR standards'],
+    tag: 'Full-stack GenAI',
+    meta: 'AI advisory platform',
+    summary: 'An AI farmer advisory platform with 6 intelligent modules, from crop disease detection to government scheme matching.',
+    points: [
+      'Disease diagnosis with fuzzy crop matching, symptom scoring and Gemini 2.5 Flash vision — up to 99% confidence',
+      'BUY / SELL / HOLD market signals from MSP, arrivals and seasonal price trends',
+      'Pest early-warning risk model across 34 tracked pests; ICAR-standard soil analysis for 8 soil types',
+    ],
     stack: ['React', 'Node.js', 'Express', 'SQLite', 'Gemini AI', 'Docker'],
     github: 'https://github.com/sanjaypatel2889/CROP-TO-DEVELOP',
     live: 'https://crop-to-develop.vercel.app',
   },
   {
     id: 'multi-agent',
-    name: 'Multi AI Agent System',
+    name: 'Multi AI Agent',
     tag: 'Agentic AI · LLMOps',
-    problem:
-      'A ReAct (Reasoning + Acting) agent built with LangGraph and Groq that reasons in multiple steps and uses tools autonomously, with real-time web search through Tavily and support for Llama 3, Mixtral and Gemma.',
-    metrics: ['sub-2s response latency', '3 LLMs supported', 'Jenkins CI/CD + SonarQube gates'],
-    stack: ['LangGraph', 'LangChain', 'Groq', 'Tavily', 'FastAPI', 'Docker', 'AWS ECS'],
+    meta: 'ReAct agent system',
+    summary: 'A ReAct (Reasoning + Acting) agent on LangGraph and Groq that reasons in steps and uses tools on its own.',
+    points: [
+      'Real-time web search through Tavily with Llama 3, Mixtral and Gemma',
+      'Sub-2-second responses on Groq inference',
+      'Docker on AWS ECS Fargate with a Jenkins CI/CD pipeline and SonarQube quality gates',
+    ],
+    stack: ['LangGraph', 'LangChain', 'Groq', 'Tavily', 'FastAPI', 'AWS ECS'],
     github: 'https://github.com/sanjaypatel2889/MULTI-AI-AGENTS',
   },
   {
     id: 'enterprise-analyst',
     name: 'Enterprise AI Analyst',
-    tag: 'Multi-Agent RAG',
-    problem:
-      'An autonomous business-analyst platform that answers complex questions about company data. A planner breaks down each query and hands it to specialised agents for retrieval, statistics, cross-dataset research, web search, memory and output validation.',
-    metrics: ['7 specialised agents', 'critic agent with confidence scoring', 'web fallback when local data is thin'],
-    stack: ['Python', 'Multi-Agent', 'RAG', 'ChromaDB', 'SQLite', 'Streamlit'],
+    tag: 'Multi-agent RAG',
+    meta: 'Autonomous analyst',
+    summary: 'An autonomous business-analyst platform: a planner splits each question across specialised agents.',
+    points: [
+      '7 agents for retrieval, statistics, cross-dataset research, web search, memory and validation',
+      'Critic agent scores confidence before an answer is returned',
+      'Falls back to the web when local data is thin',
+    ],
+    stack: ['Python', 'Multi-agent', 'RAG', 'ChromaDB', 'SQLite', 'Streamlit'],
     github: 'https://github.com/sanjaypatel2889/Enterprise-Ai-Analyst',
   },
   {
     id: 'road-segmentation',
     name: 'Road Segmentation',
-    tag: 'Computer Vision',
-    problem:
-      'Binary semantic segmentation of road areas on 1,019 real-world images, comparing a CNN (U-Net + MobileNetV2) against a Transformer (SegFormer-B0) for the TilesView.ai surface-detection workflow.',
-    metrics: ['92.7% IoU', '96.2% Dice score', '98.8% pixel accuracy'],
-    stack: ['PyTorch', 'U-Net', 'MobileNetV2', 'SegFormer', 'Python'],
+    tag: 'Computer vision',
+    meta: 'TilesView.ai R&D',
+    summary: 'Binary semantic segmentation of road surfaces on 1,019 real-world images, CNN vs Transformer.',
+    points: [
+      'U-Net + MobileNetV2 compared against SegFormer-B0',
+      '92.7% IoU, 96.2% Dice and 98.8% pixel accuracy',
+      'Built for the TilesView.ai surface-detection workflow',
+    ],
+    stack: ['PyTorch', 'U-Net', 'MobileNetV2', 'SegFormer'],
     github: 'https://github.com/sanjaypatel2889/AI-ML-Practical-Task-Image-Segmentation',
   },
   {
     id: 'resume-checker',
-    name: 'Resume Relevance Checker',
+    name: 'Resume Relevance',
     tag: 'NLP · LLM',
-    problem:
-      'Scores resumes against job descriptions with a hybrid pipeline: keyword hard-matching plus embedding-based semantic similarity, then an LLM explains missing skills, gives a verdict and suggests improvements.',
-    metrics: ['0–100 interpretable score', 'PDF + DOCX parsing', 'deployed on Hugging Face'],
+    meta: 'Hybrid scoring',
+    summary: 'Scores resumes against job descriptions with keyword matching plus embedding similarity, then explains the gaps.',
+    points: [
+      'Interpretable 0–100 relevance score',
+      'LLM feedback on missing skills, a verdict and improvements',
+      'PDF + DOCX parsing, deployed on Hugging Face',
+    ],
     stack: ['Python', 'LangChain', 'Embeddings', 'Streamlit', 'Hugging Face'],
     github: 'https://github.com/sanjaypatel2889/Automated-Resume-Relevance-Checker',
   },
 ];
 
-/** Smaller projects — shown in the filterable grid. Filters are built from the categories used here. */
+/** Smaller projects — shown as a compact list. */
 export const archive: { name: string; desc: string; lang: string; category: string; href: string }[] = [
   {
     name: 'RAGnosis AI',
-    desc: 'Medical RAG chatbot with source citations and confidence scores, running fully on CPU',
+    desc: 'Medical RAG chatbot with citations and confidence scores, fully on CPU',
     lang: 'LangChain · FAISS · Flan-T5',
     category: 'GenAI / RAG',
     href: 'https://github.com/sanjaypatel2889/Medical-RAG-Assistant',
   },
   {
     name: 'AniMind',
-    desc: 'Anime recommendation system using RAG with semantic search and LLM summaries',
+    desc: 'Anime recommendations with RAG, semantic search and LLM summaries',
     lang: 'LangChain · ChromaDB · Groq',
     category: 'GenAI / RAG',
     href: 'https://github.com/sanjaypatel2889/AniMind-LLMOps',
   },
   {
     name: 'HCP AI CRM',
-    desc: 'AI-first pharma CRM: a LangGraph + Groq agent with 5 tools turns chat into structured records',
+    desc: 'Pharma CRM where a LangGraph + Groq agent turns chat into records',
     lang: 'React · FastAPI · LangGraph',
-    category: 'GenAI / RAG',
+    category: 'Agents',
     href: 'https://github.com/sanjaypatel2889/hcp-crm',
   },
   {
     name: 'LSTM Next Word',
-    desc: "Next-word prediction trained on Shakespeare's Hamlet, with confidence scores",
+    desc: "Next-word prediction trained on Shakespeare's Hamlet",
     lang: 'TensorFlow · LSTM',
-    category: 'Deep Learning',
+    category: 'Deep learning',
     href: 'https://lstm-next-word-prediction.vercel.app',
   },
   {
     name: 'IMDB Sentiment',
-    desc: 'Movie review sentiment analysis comparing Simple RNN and LSTM models',
+    desc: 'Review sentiment with Simple RNN vs LSTM',
     lang: 'TensorFlow · Keras',
-    category: 'Deep Learning',
+    category: 'Deep learning',
     href: 'https://github.com/sanjaypatel2889/Movie-Review-Sentiment-Analyzer',
   },
   {
     name: 'Lucky Biryani',
-    desc: 'Restaurant platform with delivery, pickup, table booking and a rider app',
+    desc: 'Restaurant platform: delivery, pickup, table booking and a rider app',
     lang: 'TypeScript · Next.js · Express',
-    category: 'Full-Stack',
+    category: 'Full-stack',
     href: 'https://lucky-biryani-web.vercel.app',
   },
   {
     name: 'E-Commerce Dashboard',
-    desc: 'Sales dashboard over 9,994 transactions with 18 SQL business questions',
+    desc: 'Sales dashboard over 9,994 transactions and 18 SQL business questions',
     lang: 'Python · SQL · Plotly',
-    category: 'Data Analytics',
+    category: 'Analytics',
     href: 'https://github.com/sanjaypatel2889/Ecommerce-Sales-Dashboard',
-  },
-  {
-    name: 'Myntra Fashion EDA',
-    desc: 'Exploratory data analysis of the Myntra fashion clothing dataset',
-    lang: 'Python · Pandas',
-    category: 'Data Analytics',
-    href: 'https://github.com/sanjaypatel2889/EDA-Myntra-Fashion-Dataset',
   },
 ];
 
-export const experience = [
+/** The stack marquee in "BUILT FAST. SHIPPED REAL." */
+export const stackRow = [
+  'Python',
+  'PyTorch',
+  'LangGraph',
+  'LangChain',
+  'FastAPI',
+  'Docker',
+  'AWS',
+  'Hugging Face',
+  'Pinecone',
+  'Groq',
+  'TensorFlow',
+  'Kubernetes',
+];
+
+export const timeline = [
   {
     role: 'AI / ML Engineer',
     org: 'A3 Bees Innovations · TilesView.ai',
-    date: 'AUG 2025 – PRESENT',
-    points: [
-      'Working on TilesView.ai, an AI tile-visualization SaaS that lets manufacturers, dealers and buyers preview tiles on walls and floors of real room photos.',
-      'Computer vision and image-processing workflows for room surface detection and tile rendering: dataset preparation, model testing and output quality validation.',
-      'Building and testing Python features and REST APIs for the visualization pipeline, and debugging issues reported from production.',
-      'Agile delivery with product and engineering: sprints, daily stand-ups and Git code reviews.',
-    ],
-    stack: ['Python', 'Computer Vision', 'REST APIs', 'Git'],
+    detail: 'Computer vision for room surface detection and tile rendering; Python features and REST APIs; production debugging.',
+    date: '2025 — Now',
   },
   {
-    role: 'B.Tech, CSE (AI & ML)',
+    role: 'B.Tech · CSE (AI & ML)',
     org: 'Jyothishmathi College of Engineering & Technology',
-    date: '2021 – 2025',
-    points: ['Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning.'],
-    stack: [],
+    detail: 'Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning.',
+    date: '2021 — 2025',
+  },
+  {
+    role: 'Independent builder',
+    org: 'GenAI, agents & computer vision',
+    detail: '19 public repositories: RAG assistants, multi-agent systems, segmentation models and full-stack AI apps.',
+    date: 'Ongoing',
   },
 ];
 
-/** Full skill set from the resume, grouped the same way. */
-export const skills = [
-  {
-    label: 'Generative AI & LLMOps',
-    items: [
-      'Prompt Engineering',
-      'RAG (Traditional & Agentic)',
-      'Embeddings',
-      'LangChain',
-      'LangGraph',
-      'LangSmith',
-      'LlamaIndex',
-      'CrewAI',
-      'LoRA & PEFT',
-    ],
-  },
-  {
-    label: 'LLMs & Vector Search',
-    items: ['OpenAI GPT Models', 'Groq', 'Hugging Face Transformers', 'Pinecone Vector DB', 'ANN Indexing', 'Hybrid Retrieval'],
-  },
-  {
-    label: 'Machine Learning & Deep Learning',
-    items: ['CNNs', 'Transformers', 'Attention Mechanisms', 'Tokenization', 'PyTorch', 'TensorFlow', 'scikit-learn'],
-  },
-  {
-    label: 'Programming & Backend',
-    items: ['Python', 'SQL', 'FastAPI', 'Flask', 'REST APIs'],
-  },
-  {
-    label: 'Data Analytics',
-    items: ['EDA', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Advanced Statistics', 'SQL Joins & Subqueries', 'Power BI'],
-  },
-  {
-    label: 'DevOps, Cloud & MLOps',
-    items: ['Docker', 'Kubernetes (EKS, GKE)', 'AWS', 'Azure', 'GCP', 'GitHub Actions', 'Jenkins', 'Grafana', 'CI/CD', 'Monitoring'],
-  },
-];
+export const bigStat = {
+  value: '07',
+  label: 'specialised agents orchestrated in one multi-agent RAG system, with a critic that checks every answer.',
+};
+
+export const about = {
+  intro: [
+    "I'm an AI/ML engineer from Hyderabad working on TilesView.ai, an AI tile-visualisation SaaS, where I build computer-vision workflows and the Python APIs behind them.",
+    'Most days that means RAG and agent pipelines with LangChain and LangGraph, vision models in PyTorch, FastAPI services in Docker, and deployments on AWS, Azure or GCP — measured, monitored and cost-aware.',
+  ],
+  education: { title: 'B.Tech · CSE (AI & ML)', detail: 'Jyothishmathi College · 2021 – 2025' },
+  skillRows: [
+    { label: 'GenAI', value: 'RAG, LangChain, LangGraph, LlamaIndex, CrewAI, LoRA/PEFT' },
+    { label: 'LLMs', value: 'OpenAI GPT, Groq, Hugging Face, Pinecone, hybrid retrieval' },
+    { label: 'ML / DL', value: 'PyTorch, TensorFlow, scikit-learn, CNNs, Transformers' },
+    { label: 'Backend', value: 'Python, SQL, FastAPI, Flask, REST APIs' },
+    { label: 'Cloud', value: 'Docker, Kubernetes, AWS, Azure, GCP, CI/CD' },
+    { label: 'Data', value: 'Pandas, NumPy, statistics, Power BI' },
+  ],
+  howIWork: [
+    { title: 'Data before models', body: 'Clean data and a clear metric first. The model is the easy part.' },
+    { title: 'Measure everything', body: 'IoU, Dice, latency, confidence — if it is not measured, it is not done.' },
+    { title: 'Ship, then iterate', body: 'Docker, CI/CD and a live URL early; refine with real feedback.' },
+    { title: 'Keep learning', body: 'Agents, RAG and LLMOps move every week. I build to keep up.' },
+  ],
+  quote: 'Ship the model. Then build the eval that proves it won’t silently drift.',
+};
